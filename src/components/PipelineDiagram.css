@@ -1,0 +1,99 @@
+.pipeline-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 22px 18px 18px;
+  position: relative;
+}
+.pipeline-box .corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--accent-cyan);
+  opacity: 0.7;
+}
+.corner.tl {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+.corner.tr {
+  top: -1px;
+  right: -1px;
+  border-left: none;
+  border-bottom: none;
+}
+.corner.bl {
+  bottom: -1px;
+  left: -1px;
+  border-right: none;
+  border-top: none;
+}
+.corner.br {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+
+.pipeline-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+svg.pipeline-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pipe-node-box {
+  fill: var(--bg-panel-2);
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+.pipe-node-text {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  fill: var(--text-primary);
+}
+.pipe-sub-text {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 8.5px;
+  fill: var(--text-dim);
+}
+.pipe-line {
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.5;
+  fill: none;
+}
+.pipe-flow {
+  stroke: var(--accent-green);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 5 6;
+  animation: flow 1.4s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+.pipe-dot {
+  fill: var(--accent-pink);
+}
+.pulse {
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}

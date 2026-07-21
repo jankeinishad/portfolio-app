@@ -1,0 +1,43 @@
+footer {
+  padding: 64px 0 40px;
+  position: relative;
+}
+
+.contact-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.contact-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-pink);
+  max-width: 460px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.contact-links a {
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+.contact-links a:hover {
+  color: var(--accent-cyan);
+}
+
+.foot-note {
+  margin-top: 56px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,217 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg-deep: #0a0a0a;
+  --bg-panel: #1b1b1b;
+  --bg-panel-2: #151515;
+  --accent-green: #22c55e;
+  --accent-green-dim: #1a9d49;
+  --accent-cyan: #34e0e8;
+  --accent-pink: #f49ac8;
+  --text-primary: #f3f3f3;
+  --text-muted: #b7b7b7;
+  --text-dim: #7c7c7c;
+  --border-soft: rgba(52, 224, 232, 0.3);
+  --border-strong: rgba(52, 224, 232, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mono {
+  font-family: "IBM Plex Mono", monospace;
+}
+.display {
+  font-family: "Poppins", sans-serif;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+
+section {
+  padding: 108px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+/* large editorial index number sitting behind each section's heading */
+.sec-index {
+  position: absolute;
+  top: -18px;
+  right: 32px;
+  font-family: "Poppins", sans-serif;
+  font-size: 110px;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+@media (max-width: 760px) {
+  .sec-index {
+    display: none;
+  }
+}
+
+.sec-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--accent-pink);
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.sec-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  padding: 5px 11px;
+  border-radius: 5px;
+  transition: all 0.2s;
+  display: inline-block;
+}
+.tag:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  transform: translateY(-1px);
+}
+
+.btn {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border-soft);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn.primary {
+  background: var(--accent-green);
+  color: #08130c;
+  border-color: var(--accent-green);
+  font-weight: 700;
+}
+.btn.primary:hover {
+  background: #3ee076;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.25);
+}
+.btn.ghost {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+.btn.ghost:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+::selection {
+  background: var(--accent-green);
+  color: #08130c;
+}
+
+/* scroll-in reveal animation, driven by IntersectionObserver in Reveal.jsx */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* top scroll-progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan), var(--accent-pink));
+  z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/* back-to-top button */
+.to-top {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all 0.25s;
+  z-index: 90;
+}
+.to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.to-top:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
